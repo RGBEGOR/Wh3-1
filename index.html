@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Китай: между подъемом и кризисом</title>
+  <link rel="shortcut icon" href="img/ico.png" type="images/png">
+  <style>
+    :root{
+      --bg:#0f1b2b;
+      --card:#13243a;
+      --text:#eaf0f8;
+      --muted:#b7c3d6;
+      --gold:#d4af37;
+      --shadow:0 8px 22px rgba(0,0,0,.35);
+      --line: rgba(212,175,55,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin:0; padding:0;
+      background:url('./img/BG.png') no-repeat center/cover fixed;
+      background-color:var(--bg);
+      color:var(--text);
+    }
+    header{
+      background-color:var(--bg);
+      color:#fff;
+      padding:20px; text-align:center; margin-bottom:20px;
+      border-bottom:1px solid var(--line);
+    }
+    header img{ width:65px; margin-right:10px; vertical-align:middle; }
+    header h1{ display:inline-block; font-size:24px; margin:0; }
+
+    .container{
+      padding:20px; max-width:900px; margin:0 auto;
+      background:var(--card); border-radius:10px; box-shadow:var(--shadow);
+      animation:slideIn 1s ease-in-out;
+      border:1px solid rgba(255,255,255,.06);
+      backdrop-filter: blur(6px);
+    }
+    p{ font-size:18px; color:var(--text); }
+    h2{ color:#fff; margin-top:20px; font-size:25px; position:relative; }
+    h2::after{
+      content:""; display:block; height:3px; width:84px; margin-top:8px;
+      background:linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius:999px;
+    }
+
+    .image-container{ text-align:center; margin:20px 0; }
+    .image-container img{
+      max-width:100%; height:auto; border-radius:10px;
+      transition:transform .3s ease, box-shadow .3s ease;
+      box-shadow:0 6px 16px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .image-container img:hover{ transform:scale(1.04); box-shadow:0 14px 28px rgba(0,0,0,.45); }
+    .caption{ margin-top:10px; font-size:14px; color:var(--muted); }
+
+    .fade-in{ animation:fadeIn 2s ease-in-out; }
+    @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+    @keyframes slideIn{ from{ transform:translateY(50px); opacity:0 } to{ transform:translateY(0); opacity:1 } }
+
+    /* ===== Выделение целого предложения (hover-подсказка) ===== */
+    .mark{
+      position:relative;
+      display:inline;
+      padding:0 .2em;
+      border-radius:8px;
+      cursor:help;
+      background:rgba(212,175,55,.08);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.22);
+      transition:filter .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .mark:hover{
+      filter:brightness(1.08);
+      background:rgba(212,175,55,.12);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.35);
+    }
+
+    /* Popover (одно на весь сайт) */
+    .term-popover{
+      position:fixed;
+      z-index:9999;
+      width:min(380px, calc(100vw - 28px));
+      background:rgba(10,18,30,.92);
+      border:1px solid rgba(212,175,55,.45);
+      box-shadow:0 18px 50px rgba(0,0,0,.55);
+      border-radius:12px;
+      padding:12px 12px 10px;
+      backdrop-filter: blur(10px);
+      display:none;
+      transform: translateY(6px);
+      opacity:0;
+      transition:opacity .14s ease, transform .14s ease;
+    }
+    .term-popover.show{
+      display:block;
+      opacity:1;
+      transform: translateY(0);
+    }
+    .term-popover .t-title{
+      font-weight:800;
+      color:#fff;
+      font-size:15px;
+      margin:0 0 6px 0;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .term-popover .t-badge{
+      font-size:12px;
+      color:var(--gold);
+      border:1px solid rgba(212,175,55,.35);
+      padding:2px 8px;
+      border-radius:999px;
+      background:rgba(212,175,55,.08);
+      white-space:nowrap;
+    }
+    .term-popover .t-desc{
+      margin:0;
+      font-size:14px;
+      line-height:1.35;
+      color:rgba(234,240,248,.92);
+    }
+    .term-popover .t-hint{
+      margin-top:8px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:8px;
+    }
+
+    /* ===== Компактный мини-таймлайн ===== */
+    .mini-timeline{
+      margin-top:16px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:14px;
+      background:rgba(15,27,43,.35);
+      box-shadow:0 10px 26px rgba(0,0,0,.25);
+    }
+    .mini-timeline .tl-row{
+      display:grid;
+      grid-template-columns: 84px 14px 1fr;
+      gap:12px;
+      align-items:start;
+      padding:8px 0;
+    }
+    .mini-timeline .tl-row + .tl-row{
+      border-top:1px solid rgba(255,255,255,.06);
+    }
+    .mini-timeline .tl-year{
+      font-weight:800;
+      color:#fff;
+      font-size:14px;
+      letter-spacing:.3px;
+      opacity:.95;
+    }
+    .mini-timeline .tl-dot{
+      width:10px; height:10px;
+      border-radius:999px;
+      margin-top:3px;
+      background:var(--gold);
+      box-shadow:0 0 0 4px rgba(212,175,55,.14);
+      position:relative;
+    }
+    .mini-timeline .tl-dot::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:12px;
+      transform:translateX(-50%);
+      width:2px;
+      height:calc(100% + 12px);
+      background:linear-gradient(to bottom, rgba(212,175,55,.55), rgba(212,175,55,0));
+      opacity:.7;
+    }
+    .mini-timeline .tl-row:last-child .tl-dot::after{ display:none; }
+    .mini-timeline .tl-text{
+      color:rgba(234,240,248,.92);
+      font-size:14px;
+      line-height:1.35;
+    }
+    .mini-timeline .tl-text strong{ color:#fff; }
+    .mini-timeline .tl-note{
+      margin-top:10px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:10px;
+    }
+
+    footer{
+      position:relative;
+      padding:14px 14px;
+      background-color:var(--bg);
+      color:#fff;
+      margin-top:20px;
+      border-top:1px solid var(--line);
+    }
+    .footer-inner{
+      max-width:900px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+    }
+    .footer-text{
+      text-align:center;
+      font-size:14px;
+      color:rgba(234,240,248,.92);
+    }
+
+    @media (max-width: 740px){
+      p{ font-size:17px; }
+      .mini-timeline .tl-row{ grid-template-columns: 76px 14px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="./img/LOGO.png" alt="Логотип" title="Логотип">
+    <h1>2.1. Китай: между подъемом и кризисом</h1>
+  </header>
+
+  <div class="container">
+
+    <section>
+      <h2>Вы узнаете</h2>
+      <p>— о политической жизни;</p>
+      <p>— о правлении династии Цин;</p>
+      <p>— о приходе европейцев в Китай;</p>
+      <p>— об экономической жизни;</p>
+      <p>— о культуре Китая в XVI–XVIII веках.</p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K1.png" alt="Китай XVI–XVIII века" title="Китай XVI–XVIII века">
+        <div class="caption">расцвет и кризис — политика, экономика, внешние связи и культура</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Политическая жизнь: от реформ к кризису</h2>
+      <p>
+        <span class="mark" data-title="Важно">
+          В конце XVI — начале XVII веков в Китае усилилось недовольство политикой династии Мин (1368–1644).
+        </span>
+        В стране формировались силы сторонников реформ.
+      </p>
+      <p>
+        <span class="mark" data-title="Важно">Идея реформ заключалась в повышении роли императора в управлении, модернизации государственных мануфактур и мастерских,
+        повышении эффективности производства,</span> прекращении отбирания земель у крестьян и урегулировании системы налогообложения.
+      </p>
+      <p>
+        <span class="mark" data-title="Важно">Но дворцовая элита устраняла реформаторов; следовали репрессии.</span>
+        Продолжалось расхищение средств казны, захват крестьянских земель, рост налогов и повинностей — это вело к крестьянским восстаниям.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K2.png" alt="Политические перемены" title="Политические перемены">
+        <div class="caption">Реформы, сопротивление элит и рост кризиса и восстаний</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Господство династии Цин</h2>
+      <p>
+        К концу XVI века к югу от Амура появился союз маньчжурских племён.
+        Они создали государство, подчинили соседние племена и в <span class="mark" data-title="Важно">1636 году его правитель Абахай объявил себя ханом,
+        а государство назвал «Цин» («чистый»).</span>
+      </p>
+      <p>
+        <span class="mark" data-title="Ключевой перелом">
+          В 1644 году предводитель Цинов Шуньчжи объявил себя императором.
+        </span>
+        Цины подавляли крестьянские выступления и постепенно закрепляли власть.
+      </p>
+      <p>
+        В XVII–XVIII веках Цинская династия продолжила захватническую политику: были покорены Корея,
+        Западная и Северная Монголия, Вьетнам, Кашгария; вассальную зависимость признали Бирма и другие территории.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K3.png" alt="Династия Цин" title="Династия Цин">
+        <div class="caption">Маньчжурское завоевание и расширение влияния Китая</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Экономическая жизнь: земля, налоги, ремесло</h2>
+      <p>
+        <span class="mark" data-title="Экономика">
+          К началу XVI века аграрный сектор достиг значительного уровня развития и играл важнейшую роль в хозяйстве Китая.
+        </span>
+        Рис оставался основным продуктом питания, а технологии выращивания совершенствовались.
+      </p>
+      <p>
+        Существовали два основных вида земельной собственности — государственная и частная.
+        Доля частной собственности по мере XVI века уменьшалась: земли крестьян переходили к крупным землевладельцам,
+        ростовщикам и чиновникам; часть земель становилась собственностью императорского двора.
+      </p>
+      <p>
+        Крестьяне арендовали землю, отдавая значительную часть урожая.
+        <span class="mark" data-title="Важно">Налоги постоянно повышались; в XVII веке усилилось налоговое давление серебряными слитками,</span> что увеличивало трудности населения
+        и приводило к восстаниям.
+      </p>
+      <p>
+        Горожан было меньше, чем сельского населения; основные занятия горожан — ремесло и торговля.
+        Ремесленники использовали для своего времени совершенные станки; в строительстве применялись приспособления, подобные подъёмному крану.
+        Китайские корабельщики умели строить крупные и прочные суда.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K4.png" alt="Экономическая жизнь" title="Экономическая жизнь">
+        <div class="caption">Земля и налоги и социальное напряжение; ремесло и технологии  рост городского производства</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Вторжение европейцев в Китай</h2>
+      <p>
+        Европейцы стремились закрепиться в торговле с Китаем и присвоить технические достижения.
+        В XVII веке у берегов Китая появлялись европейские корабли; часть Тайваня захватывали голландцы.
+        Англичане проявляли интерес к территории и получили разрешение китайского правительства на торговлю в Гуанчжоу.
+      </p>
+      <p>
+        Европейцы вывозили из Китая шёлк и керамику, а завозили табак и огнестрельное оружие.
+        В 70-х годах XVIII века предпринимались попытки наладить взаимовыгодные отношения с Китаем со стороны России,
+        но противоречия из-за влияния на Дальнем Востоке и в Центральной Азии мешали этому; позже начались военные столкновения.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K5.png" alt="Европейцы в Китае" title="Европейцы в Китае">
+        <div class="caption">Торговля и интерес европейцев к Китаю: порты, товары и геополитика</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Культура Китая в XVI–XVIII веках</h2>
+      <p>
+        <span class="mark" data-title="Культура">
+          Китайская культура в XVI–XVII веках процветала, вобрав лучшие достижения прошлых периодов.
+        </span>
+        Она оставалась традиционной, но обогащалась новыми идеями.
+      </p>
+      <p>
+        С ростом ремесленного производства повышался интерес к естественным и прикладным наукам.
+        Появлялись крупные труды по фармакологии и технологиям производства; развивались энциклопедические описания ремёсел и хозяйства.
+      </p>
+      <p>
+        В литературе успех имели произведения на основе народных легенд, включая известный роман о путешествии на Запад.
+        <span class="mark" data-title="Важно">В XVI–XVII веках распространённым видом театрального искусства был кунцюй;</span> позже мировую известность получила Пекинская опера.
+      </p>
+      <p>
+        В изобразительном искусстве продолжались традиции; добились успехов в создании керамики, тканей, лакированных миниатюр,
+        ценившихся как в Китае, так и в странах Восточной Европы.
+      </p>
+      <p>
+        <span class="mark" data-title="Итог">
+          В конце XVIII века, несмотря на внутреннее развитие, экономическое и политическое отставание стало усиливаться,
+          что облегчило последующую экспансию западных стран.
+        </span>
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K6.png" alt="Культура Китая" title="Культура Китая">
+        <div class="caption">Наука, литература, театр и искусство — на фоне нарастающих внешних вызовов</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Таймлайн</h2>
+
+      <div class="mini-timeline" aria-label="Мини-таймлайн ключевых событий">
+        <div class="tl-row">
+          <div class="tl-year">1368–1644</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Династия Мин:</strong> к концу XVI века усиливается недовольство и кризис управления.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">Кон. XVI–XVII</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Реформы и сопротивление:</strong> проекты реформ ↔ репрессии, рост налогов, восстания.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1636</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Цин:</strong> Абахай провозглашает государство «Цин».</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1644</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Шуньчжи:</strong> утверждение власти Цинов и длительная борьба за контроль.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">XVII–XVIII</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Расширение:</strong> внешняя экспансия и рост роли европейской торговли.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1911</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Финал эпохи:</strong> власть маньчжурской династии сохранялась до 1911 года.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Popover для выделенных предложений -->
+  <div class="term-popover" id="termPopover" role="dialog" aria-hidden="true">
+    <div class="t-title">
+      <span id="tpTitle">Важно</span>
+      <span class="t-badge" id="tpBadge">Контроль</span>
+    </div>
+    <p class="t-desc" id="tpDesc"></p>
+    <div class="t-hint" id="tpHint">Наведи на выделенное предложение — подсказка появится. На телефоне: тап.</div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-text">
+        &copy; 2026 Leader IT Образовательный контент с поддержкой ИИ — Китай: между подъемом и кризисом
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const pop = document.getElementById('termPopover');
+      const tpTitle = document.getElementById('tpTitle');
+      const tpDesc  = document.getElementById('tpDesc');
+      const tpBadge = document.getElementById('tpBadge');
+
+      const FIXED_DESC = "Эти события встретятся в контрольном тестировании, будьте внимательны.";
+
+      let hideTimer = null;
+      let lockedByTap = false;
+
+      function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+      function placePopoverNear(el){
+        const r = el.getBoundingClientRect();
+        const pad = 10;
+        const desiredX = r.left + Math.min(r.width, 120) + 10;
+        const desiredY = r.top + r.height + 10;
+        pop.style.left = clamp(desiredX, pad, window.innerWidth - pop.offsetWidth - pad) + 'px';
+        pop.style.top  = clamp(desiredY, pad, window.innerHeight - pop.offsetHeight - pad) + 'px';
+      }
+
+      function showFor(el){
+        if (!el) return;
+        tpTitle.textContent = el.getAttribute('data-title') || "Важно";
+        tpBadge.textContent = "Контрольное тестирование";
+        tpDesc.textContent  = FIXED_DESC;
+        pop.style.display = 'block';
+        placePopoverNear(el);
+        pop.classList.add('show');
+        pop.setAttribute('aria-hidden', 'false');
+      }
+
+      function hide(){
+        pop.classList.remove('show');
+        pop.setAttribute('aria-hidden', 'true');
+        setTimeout(() => {
+          if (!pop.classList.contains('show')) pop.style.display = 'none';
+        }, 140);
+      }
+
+      function scheduleHide(){
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          if (!lockedByTap) hide();
+        }, 120);
+      }
+
+      document.querySelectorAll('.mark').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          lockedByTap = false;
+          clearTimeout(hideTimer);
+          showFor(el);
+        });
+        el.addEventListener('mouseleave', () => scheduleHide());
+      });
+
+      pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+      pop.addEventListener('mouseleave', () => scheduleHide());
+
+      document.addEventListener('touchstart', (e) => {
+        const t = e.target.closest && e.target.closest('.mark');
+        if (t){
+          if (pop.classList.contains('show')) {
+            lockedByTap = false;
+            hide();
+          } else {
+            lockedByTap = true;
+            showFor(t);
+          }
+        } else {
+          lockedByTap = false;
+          hide();
+        }
+      }, {passive:true});
+
+      window.addEventListener('scroll', () => { lockedByTap = false; hide(); }, {passive:true});
+      window.addEventListener('resize', () => { lockedByTap = false; hide(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape'){ lockedByTap = false; hide(); }
+      });
+    })();
+  </script>
+</body>
+</html>
